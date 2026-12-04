@@ -75,9 +75,9 @@ corepack pnpm run dev        # http://localhost:5173
 
 ## Команда
 
-- Жансултан - full-stack разработчик (AI-assisted): сайт, база, механика диагностик и блоков, Kyōmei, магазин, деплой
-- Aibek Rakhym - автор исходной платформы QuanAQUL, ментор в демо
-- Али - участник команды
+- Zhansultan Karatay - full-stack разработчик (AI-assisted): сайт, база, механика диагностик и блоков, Kyōmei, магазин, деплой
+- Aibek Rakhym - AI Product Creator, автор исходной платформы QuanAQUL; анализ рынка, разработка финансовой модели и подготовка pitch; ментор в демо
+- Yeraly Ali - tester: тестирование сайта
 
 ## Что ещё не готово
 
