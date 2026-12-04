@@ -1,87 +1,110 @@
-# QuantumNISinobi · QuanAQYL A+
+# QuanAQYL A+
 
-Команда «QuantumNISinobi», National Founder Cup 2026 (Шымкент).
+A physics learning website built by team QuantumNISinobi for the National Founder Cup 2026 in Shymkent, Kazakhstan.
 
-## О проекте
+QuanAQYL A+ is designed for students in grades 7-12 following the Nazarbayev Intellectual Schools (NIS) curriculum. It uses diagnostic quizzes to identify the types of problems a student finds difficult, then provides short daily practice sessions focused on those areas.
 
-QuanAQYL A+ - сайт по физике для школьников 7-12 классов по программе НИШ, на русском и казахском (интерфейс есть и на английском). Ученик проходит диагностику по разделам НИШ, сайт находит виды задач, где он ошибается, и каждый день даёт короткий блок именно по ним; за ежедневные блоки начисляются стрик и монеты Kyōmei, которые можно потратить в магазине.
+Questions are available in Russian and Kazakh. The interface also supports English. The repository currently contains 282 questions across grades 7-9.
 
-Что уже работает:
+## Demo
 
-1. **Диагностика по разделам НИШ** - от 7 класса до своего, по одной задаче на каждый вид задач раздела. Ошибка забирает сердце и добавляет похожую задачу.
-2. **Ежедневный блок** на 12, 17 или 20 задач - по видам, где были ошибки. Сердца: 3 в начале; после ошибки можно открыть видео (1 сердце) или решение (2); при нуле сердец помощь бесплатная, верные ответы возвращают сердца.
-3. **Разбор блока и диагностики** - после окончания: каждая задача, ответ ученика, правильный ответ и решение. Ответы не попадают в браузер, пока задача решается.
-4. **Kyōmei и стрик** - 100 Kyōmei за первый законченный блок дня (дни по времени Астаны). Ночью монеты тех, кто пропустил день, делятся между теми, кто сделал блок (не больше 100 на ученика). Стрик - дни подряд с блоком.
-5. **Заморозки** - 5 в месяц, на сегодня или до 14 дней вперёд: в замороженный день стрик не сгорает. Видны в календаре «Прогресса».
-6. **Магазин Kyōmei** - 1 Kyōmei = 1 тенге, цены примерные: японские сладости, канцелярия, электроника. Купленное собирается в коллекцию в профиле.
-7. **Pomodoro** - запускается сам с первой задачей, встаёт на паузу при выходе из задач и продолжается со следующей сессией.
-8. **Профиль** - имя, школа, цели, фото (сжимается в браузере до 256x256 и хранится в базе).
-9. **Страница ментора** - ученики с прогрессом и стриком, заморозки, заморозка любому ученику, импорт задач из CSV.
+- [Open the demo](https://aplus.quanaqyl.workers.dev).
+- Registration is open: create an account, select your grade, complete a diagnostic quiz, and start your first practice session.
 
-Задачи: 7 класс - все 9 разделов (181 задача), 8 класс - 8.1B, 8.3A (50), 9 класс - 9.2A, 9.3B (51). Источники - вопросы Cambridge IGCSE 0625 (physicsandmathstutor.com), варианты с другими числами и свои задачи; коды целей обучения - из планов НИШ; каждый ответ пересчитан скриптом.
+## Features
 
-## Демо
+1. Diagnostic quizzes by NIS curriculum section: students work from grade 7 up to their selected grade, with one question for each problem type in a section. An incorrect answer removes a heart and adds a similar question.
+2. Daily practice sessions of 12, 17, or 20 questions, focused on problem types where the student has made mistakes. Students start with three hearts. After a mistake, a video costs one heart and a worked solution costs two. Help is free at zero hearts, and correct answers restore hearts.
+3. Session review: after a diagnostic quiz or daily session, students can review every question, their answer, the correct answer, and the worked solution. Correct answers are not sent to the browser while a question is being solved.
+4. Kyōmei rewards and streaks: the first completed daily session earns 100 Kyōmei. Days are counted in Astana time. At night, coins from students who missed a day are shared among students who completed a session, up to 100 per student. A streak counts consecutive days with completed sessions.
+5. Streak freezes: students receive five freezes per month and can schedule them for today or up to 14 days ahead. A frozen day preserves the streak and appears in the progress calendar.
+6. An in-app Kyōmei shop with Japanese sweets, stationery, and electronics. Prices are illustrative, using 1 Kyōmei = 1 KZT. Purchased items appear in the student's profile collection.
+7. A Pomodoro timer that starts with the first question, pauses when the student leaves the questions, and resumes in the next session.
+8. Student profiles with a name, school, goals, and photo. Photos are resized to 256 x 256 pixels in the browser and stored in the database.
+9. A mentor dashboard for viewing student progress, streaks, and freezes; applying a freeze for a student; and importing questions from CSV.
 
-- Сайт: https://aplus.quanaqyl.workers.dev
-- Регистрация открыта: создайте аккаунт, выберите класс, пройдите диагностику и первый блок.
+## Question bank
 
-## Стек
+The CSV files in `content/` contain 282 questions:
 
-- TypeScript, React 19, Next.js 16 (через vinext на Vite), Node.js 22.13+
-- Cloudflare Workers (хостинг), Cloudflare D1 (SQLite) - база, миграции в `drizzle/`
-- Свой вход по email и паролю: PBKDF2-SHA256, сессии в D1
-- UI: Tailwind CSS, Radix UI, lucide-react
-- Внешних платных API нет
+- Grade 7: 181 questions covering all nine sections.
+- Grade 8: 50 questions covering sections 8.1B and 8.3A.
+- Grade 9: 51 questions covering sections 9.2A and 9.3B.
 
-## Как запустить
+The bank includes Cambridge IGCSE Physics 0625 questions sourced through physicsandmathstutor.com, variants with different numerical values, and original questions. Learning objective codes follow NIS curriculum plans. Numerical answers were checked with a script during content preparation.
 
-Нужны Node.js 22.13+ и corepack (идёт с Node.js).
+## Technology
+
+- TypeScript, React, and Next.js APIs through vinext on Vite.
+- Cloudflare Workers for hosting and Cloudflare D1 (SQLite) for the database. Database migrations are in `drizzle/`.
+- Email and password authentication using PBKDF2-SHA256, with sessions stored in D1.
+- Tailwind CSS, Radix UI, and lucide-react for the interface.
+- No paid external APIs.
+
+## Local development
+
+The project manifest requires Node.js 22.13.0 or later and pins pnpm through its `packageManager` field. Corepack must be available for the commands below.
+
+These commands use Bash syntax, for example in Git Bash on Windows:
 
 ```bash
-git clone https://github.com/hackathon-kz/national-founder-cup-shymkent-2026-36-quantumnisinobi.git
-cd national-founder-cup-shymkent-2026-36-quantumnisinobi
-cp .env.example .dev.vars   # необязательно: только чтобы стать ментором локально
+git clone https://github.com/aibekrakhym07-web/quanaqyl-a-plus.git
+cd quanaqyl-a-plus
+
+# Optional: configure local mentor email addresses.
+cp .env.example .dev.vars
+
 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack pnpm install --frozen-lockfile
-corepack pnpm run build      # создаёт dist/server/wrangler.json для локальной базы
-# применить миграции к локальной базе, по порядку:
-for f in drizzle/0*.sql; do node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file "$f"; done
-# загрузить задачи:
-for f in content/*.csv; do node scripts/import-tasks.mjs "$f"; done
-corepack pnpm run dev        # http://localhost:5173
+
+# Build the app and generate dist/server/wrangler.json.
+corepack pnpm run build
+
+# Apply all migrations to the local database in filename order.
+for f in drizzle/0*.sql; do
+  node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file "$f"
+done
+
+# Import the question bank into the local database.
+for f in content/*.csv; do
+  node scripts/import-tasks.mjs "$f"
+done
+
+# Start the development server at http://localhost:5173.
+corepack pnpm run dev
 ```
 
-Подробнее и про деплой на Cloudflare: [docs/LOCAL_DEV.md](docs/LOCAL_DEV.md).
+See [local development and Cloudflare deployment notes](docs/LOCAL_DEV.md) for more details.
 
-## Переменные окружения
+## Environment configuration
 
-Перечислены в `.env.example` без настоящих значений:
+The `.env.example` template lists the configuration variable without real values:
 
-- `ADMIN_EMAILS` - email менторов через запятую; такой пользователь получает роль ментора при входе.
+- `ADMIN_EMAILS`: a comma-separated list of mentor email addresses. Matching accounts receive the mentor role.
 
-Локально Cloudflare берёт переменные из `.dev.vars`, на сайте - из настроек Worker. Файлы с настоящими значениями (`.env`, `.dev.vars`) в репозиторий не попадают: они в `.gitignore`.
+For local development, Cloudflare reads variables from `.dev.vars`. For the deployed site, set them in the Worker environment. Files containing real values, including `.env` and `.dev.vars`, are excluded by `.gitignore`.
 
-## Структура проекта
+## Project structure
 
-- `app/` - страница, стили и API (`app/api/`: вход, диагностики и блоки, магазин, профиль, фото, ментор)
-- `components/` - интерфейс: программа НИШ (`nis-program.tsx`), оболочка и страницы (`learning-app.tsx`), магазин, ментор, теория, Pomodoro
-- `lib/` - логика: все числа продукта (`rules.ts`), программа НИШ (`program.ts`), диагностики, блоки и разбор (`runs.ts`, `hearts.ts`), Kyōmei, стрик и заморозки (`kyomei.ts`), вход (`auth.ts`)
-- `content/` - задачи в CSV (15 колонок: `grade, section, topic_ru, topic_kk, objective, kind, stem_ru, stem_kk, answer, tolerance, unit, solution_ru, solution_kk, video_url, source`)
-- `drizzle/` - миграции базы D1
-- `public/assets/` - картинки (магазин, теория)
-- `scripts/` - сборка, запуск и импорт задач
-- `docs/` - локальный запуск и деплой
+- `app/`: pages, styles, and API routes for authentication, diagnostics, daily sessions, the shop, profiles, photos, and mentor tools.
+- `components/`: the NIS curriculum view (`nis-program.tsx`), application shell and pages (`learning-app.tsx`), shop, mentor interface, theory library, and Pomodoro timer.
+- `lib/`: product rules (`rules.ts`), curriculum (`program.ts`), diagnostic and practice sessions (`runs.ts`, `hearts.ts`), Kyōmei, streaks and freezes (`kyomei.ts`), and authentication (`auth.ts`).
+- `content/`: question CSV files with 15 columns: `grade, section, topic_ru, topic_kk, objective, kind, stem_ru, stem_kk, answer, tolerance, unit, solution_ru, solution_kk, video_url, source`.
+- `drizzle/`: D1 database migrations.
+- `public/assets/`: images for the shop and theory pages.
+- `scripts/`: build, development, and question import scripts.
+- `docs/`: local development and deployment notes.
 
-Основа - открытый код `aibekrakhym07-web/quanaqul`; эта версия переписана под программу НИШ и размещена отдельно, со своей базой.
+This project is based on the open-source [QuanAQUL platform](https://github.com/aibekrakhym07-web/quanaqul). This version was reworked for the NIS curriculum and deployed separately with its own database.
 
-## Команда
+## Team
 
-- Zhansultan Karatay - full-stack разработчик (AI-assisted): сайт, база, механика диагностик и блоков, Kyōmei, магазин, деплой
-- Aibek Rakhym - AI Product Creator, автор исходной платформы QuanAQUL; анализ рынка, разработка финансовой модели и подготовка pitch; ментор в демо
-- Yeraly Ali - tester: тестирование сайта
+- Zhansultan Karatay - full-stack developer (AI-assisted): website, database, diagnostic and practice-session logic, Kyōmei, shop, and deployment.
+- Aibek Rakhym - AI Product Creator and creator of the original QuanAQUL platform; market analysis, financial model development, and pitch preparation; mentor in the demo.
+- Yeraly Ali - tester: website testing.
 
-## Что ещё не готово
+## Current limitations
 
-- Казахский текст задач писал не носитель языка - нужна вычитка.
-- 10-12 классы и часть разделов 8-9 классов пока без задач; теория для 7-8 классов - «Скоро».
-- Видео к задачам ещё не подобраны.
-- Сброса пароля по почте нет.
+- The Kazakh question text was written by a non-native speaker and needs proofreading.
+- Questions for grades 10-12 and some sections of grades 8-9 are not available yet. Theory for grades 7-8 is marked as coming soon.
+- Video links for the questions have not been selected yet.
+- Email-based password reset is not implemented.
