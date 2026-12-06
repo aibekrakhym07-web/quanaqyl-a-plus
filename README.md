@@ -99,7 +99,7 @@ This project is based on the open-source [QuanAQUL platform](https://github.com/
 ## Team
 
 - Zhansultan Karatay - full-stack developer (AI-assisted): website, database, diagnostic and practice-session logic, Kyōmei, shop, and deployment.
-- Aibek Rakhym - AI Product Creator and creator of the original QuanAQUL platform; market analysis, financial model development, and pitch preparation; mentor in the demo.
+- Aibek Rakhym - Flow & Prototype Lead (AI Product Creator): learning flow and three-heart system design; creator of the original QuanAQUL platform; market analysis, financial model development, and pitch preparation; presented the platform to the jury in the live demo.
 - Yeraly Ali - tester: website testing.
 
 ## Current limitations
